@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#FFFFFF" />
+  <!-- Orange open-right frame matching Nicassa N mark -->
+  <path
+    d="M46 18V12H12V52H46V46"
+    stroke="#EA6A23"
+    stroke-width="6.5"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+  />
+  <!-- Bold Navy N monogram -->
+  <path
+    d="M21 44V20H27.5L38.5 34.8V20H44.5V44H38L27 29.2V44H21Z"
+    fill="#1E354D"
+  />
+</svg>
