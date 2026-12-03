@@ -4,12 +4,14 @@ import { StatusBar } from './StatusBar'
 interface PhoneFrameProps {
   children: ReactNode
   bottomNav: ReactNode
+  overlay?: ReactNode
   scrollRef?: React.RefObject<HTMLDivElement | null>
 }
 
 export function PhoneFrame({
   children,
   bottomNav,
+  overlay,
   scrollRef,
 }: PhoneFrameProps) {
   return (
@@ -35,6 +37,9 @@ export function PhoneFrame({
 
         {/* Floating Bottom Navigation */}
         {bottomNav}
+
+        {/* Full-Width Half-Screen Overlays (e.g. Notifications Sheet) */}
+        {overlay}
       </div>
     </div>
   )

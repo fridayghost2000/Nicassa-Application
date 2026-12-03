@@ -1,20 +1,12 @@
-import { useState } from 'react'
 import {
   Bell,
   CalendarDays,
-  Check,
   SlidersHorizontal,
   Sparkles,
 } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from '@/components/ui/popover'
-import { Separator } from '@/components/ui/separator'
 import { SectionDots } from '@/shared/components/SectionDots'
 import {
   NICASSA_BUSINESS,
@@ -25,79 +17,23 @@ import {
 import type { AppTab } from '@/shared/types/navigation.types'
 
 interface HomeScreenProps {
+  unreadCount: number
+  onOpenNotifications: () => void
   onNavigate: (tab: AppTab) => void
   onSelectProject: (projectId: string) => void
   onSelectServiceForPlan: (serviceId: string) => void
   onOpenSchedule: () => void
 }
 
-interface NotificationItem {
-  id: string
-  title: string
-  message: string
-  time: string
-  unread: boolean
-  target: 'projects' | 'schedule' | 'services'
-}
-
-const INITIAL_NOTIFICATIONS: NotificationItem[] = [
-  {
-    id: 'n1',
-    title: 'Mentor Custom Kitchen',
-    message: '65% progress milestone completed on cabinetry & trim.',
-    time: '2h ago',
-    unread: true,
-    target: 'projects',
-  },
-  {
-    id: 'n2',
-    title: 'Free Site Visits Open',
-    message: 'Lake County & Northeast Ohio walkthrough slots available.',
-    time: '1d ago',
-    unread: true,
-    target: 'schedule',
-  },
-  {
-    id: 'n3',
-    title: 'Seasonal Exterior Check',
-    message: 'Roofing, siding & concrete estimates ready for spring.',
-    time: '3d ago',
-    unread: false,
-    target: 'services',
-  },
-]
-
 export function HomeScreen({
+  unreadCount,
+  onOpenNotifications,
   onNavigate,
   onSelectProject,
   onSelectServiceForPlan,
   onOpenSchedule,
 }: HomeScreenProps) {
   const activeProject = NICASSA_PROJECTS[0]
-  const [notifications, setNotifications] = useState<NotificationItem[]>(
-    INITIAL_NOTIFICATIONS
-  )
-  const [notifOpen, setNotifOpen] = useState(false)
-
-  const unreadCount = notifications.filter((n) => n.unread).length
-
-  function markAllRead() {
-    setNotifications((prev) => prev.map((n) => ({ ...n, unread: false })))
-  }
-
-  function handleNotificationClick(item: NotificationItem) {
-    setNotifications((prev) =>
-      prev.map((n) => (n.id === item.id ? { ...n, unread: false } : n))
-    )
-    setNotifOpen(false)
-    if (item.target === 'projects') {
-      onSelectProject(activeProject.id)
-    } else if (item.target === 'schedule') {
-      onOpenSchedule()
-    } else {
-      onNavigate('services')
-    }
-  }
 
   return (
     <div className="space-y-4">
@@ -109,82 +45,19 @@ export function HomeScreen({
           className="h-9 w-auto max-w-[128px] shrink-0 object-contain mix-blend-multiply"
         />
 
-        <Popover open={notifOpen} onOpenChange={setNotifOpen}>
-          <PopoverTrigger
-            type="button"
-            aria-label="Notifications"
-            className="relative flex size-10 shrink-0 items-center justify-center rounded-full border border-black/[0.06] bg-white text-foreground shadow-xs transition-colors hover:bg-white/80"
-          >
-            <Bell className="size-4 stroke-[1.75]" />
-            {unreadCount > 0 ? (
-              <span className="absolute top-2 right-2.5 size-2 rounded-full bg-primary ring-2 ring-white" />
-            ) : null}
-          </PopoverTrigger>
-
-          <PopoverContent
-            align="end"
-            sideOffset={8}
-            className="w-[300px] rounded-[22px] border-black/[0.06] bg-white p-0 shadow-lg"
-          >
-            <div className="flex items-center justify-between px-4 py-3">
-              <div className="flex items-center gap-2">
-                <span className="text-[13px] font-semibold text-foreground">
-                  Notifications
-                </span>
-                {unreadCount > 0 ? (
-                  <Badge className="rounded-full bg-primary/12 px-2 py-0 text-[10px] font-semibold text-primary tabular-nums">
-                    {unreadCount}
-                  </Badge>
-                ) : null}
-              </div>
-
-              {unreadCount > 0 ? (
-                <button
-                  type="button"
-                  onClick={markAllRead}
-                  className="inline-flex items-center gap-1 text-[11px] font-medium text-primary hover:underline"
-                >
-                  <Check className="size-3 stroke-[2]" />
-                  Mark read
-                </button>
-              ) : null}
-            </div>
-
-            <Separator className="bg-black/[0.06]" />
-
-            <div className="divide-y divide-black/[0.05]">
-              {notifications.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => handleNotificationClick(item)}
-                  className="flex w-full items-start gap-2.5 px-4 py-3 text-left transition-colors hover:bg-[#F6F5F2]/70"
-                >
-                  <span
-                    className={
-                      item.unread
-                        ? 'mt-1.5 size-2 shrink-0 rounded-full bg-primary'
-                        : 'mt-1.5 size-2 shrink-0 rounded-full bg-transparent'
-                    }
-                  />
-                  <div className="min-w-0 flex-1 space-y-0.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <p className="truncate text-[12px] font-semibold text-foreground">
-                        {item.title}
-                      </p>
-                      <span className="shrink-0 text-[10px] text-muted-foreground">
-                        {item.time}
-                      </span>
-                    </div>
-                    <p className="text-[11px] leading-snug text-muted-foreground">
-                      {item.message}
-                    </p>
-                  </div>
-                </button>
-              ))}
-            </div>
-          </PopoverContent>
-        </Popover>
+        <Button
+          type="button"
+          variant="outline"
+          size="icon"
+          onClick={onOpenNotifications}
+          aria-label="Notifications"
+          className="relative size-10 shrink-0 rounded-full border-black/[0.06] bg-white text-foreground shadow-xs hover:bg-white/80"
+        >
+          <Bell className="size-4 stroke-[1.75]" />
+          {unreadCount > 0 ? (
+            <span className="absolute top-2 right-2.5 size-2 rounded-full bg-primary ring-2 ring-white" />
+          ) : null}
+        </Button>
       </header>
 
       {/* Hero Headline */}
