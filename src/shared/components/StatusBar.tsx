@@ -2,7 +2,7 @@ import { Wifi } from 'lucide-react'
 
 export function StatusBar() {
   return (
-    <div className="relative z-20 hidden h-11 shrink-0 items-center justify-between px-7 pt-2 text-[13px] font-semibold tracking-tight text-foreground select-none sm:flex">
+    <div className="relative z-20 hidden h-11 shrink-0 items-center justify-between px-7 pt-2 text-[13px] font-semibold tracking-tight text-foreground select-none xl:flex">
       <span>9:41</span>
 
       {/* Dynamic Island Pill */}
