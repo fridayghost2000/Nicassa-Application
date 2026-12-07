@@ -1,6 +1,7 @@
 import {
   Bell,
   CalendarDays,
+  ScanLine,
   SlidersHorizontal,
   Sparkles,
 } from 'lucide-react'
@@ -19,6 +20,7 @@ import type { AppTab } from '@/shared/types/navigation.types'
 interface HomeScreenProps {
   unreadCount: number
   onOpenNotifications: () => void
+  onOpenEstimator: () => void
   onNavigate: (tab: AppTab) => void
   onSelectProject: (projectId: string) => void
   onSelectServiceForPlan: (serviceId: string) => void
@@ -28,6 +30,7 @@ interface HomeScreenProps {
 export function HomeScreen({
   unreadCount,
   onOpenNotifications,
+  onOpenEstimator,
   onNavigate,
   onSelectProject,
   onSelectServiceForPlan,
@@ -45,19 +48,32 @@ export function HomeScreen({
           className="h-9 w-auto max-w-[128px] shrink-0 object-contain mix-blend-multiply"
         />
 
-        <Button
-          type="button"
-          variant="outline"
-          size="icon"
-          onClick={onOpenNotifications}
-          aria-label="Notifications"
-          className="relative size-10 shrink-0 rounded-full border-black/[0.06] bg-white text-foreground shadow-xs hover:bg-white/80"
-        >
-          <Bell className="size-4 stroke-[1.75]" />
-          {unreadCount > 0 ? (
-            <span className="absolute top-2 right-2.5 size-2 rounded-full bg-primary ring-2 ring-white" />
-          ) : null}
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            onClick={onOpenEstimator}
+            aria-label="AI Cost Estimator"
+            className="size-10 shrink-0 rounded-full border-black/[0.06] bg-white text-foreground shadow-xs hover:bg-white/80"
+          >
+            <ScanLine className="size-4 stroke-[1.75]" />
+          </Button>
+
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            onClick={onOpenNotifications}
+            aria-label="Notifications"
+            className="relative size-10 shrink-0 rounded-full border-black/[0.06] bg-white text-foreground shadow-xs hover:bg-white/80"
+          >
+            <Bell className="size-4 stroke-[1.75]" />
+            {unreadCount > 0 ? (
+              <span className="absolute top-2 right-2.5 size-2 rounded-full bg-primary ring-2 ring-white" />
+            ) : null}
+          </Button>
+        </div>
       </header>
 
       {/* Hero Headline */}

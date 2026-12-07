@@ -136,3 +136,17 @@
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
+
+@keyframes scan-sweep {
+  0%,
+  100% {
+    top: 8%;
+  }
+  50% {
+    top: 88%;
+  }
+}
+
+.animate-scan-sweep {
+  animation: scan-sweep 1.2s ease-in-out infinite;
+}

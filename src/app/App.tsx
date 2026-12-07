@@ -6,6 +6,7 @@ import {
   type NotificationItem,
 } from '@/features/home'
 import { PlannerScreen } from '@/features/planner'
+import { EstimatorScreen } from '@/features/estimator'
 import { ProjectsScreen } from '@/features/projects'
 import { ScheduleScreen } from '@/features/scheduler'
 import { ExploreServicesScreen } from '@/features/services'
@@ -44,6 +45,7 @@ const INITIAL_NOTIFICATIONS: NotificationItem[] = [
 export function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('home')
   const [isSchedulerOpen, setIsSchedulerOpen] = useState(false)
+  const [isEstimatorOpen, setIsEstimatorOpen] = useState(false)
   const [notifOpen, setNotifOpen] = useState(false)
   const [notifications, setNotifications] = useState<NotificationItem[]>(
     INITIAL_NOTIFICATIONS
@@ -58,19 +60,21 @@ export function App() {
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' })
-  }, [activeTab, selectedProjectId, isSchedulerOpen])
+  }, [activeTab, selectedProjectId, isSchedulerOpen, isEstimatorOpen])
 
   const unreadCount = notifications.filter((n) => n.unread).length
 
   function handlePlanService(serviceId: string) {
     setSelectedServiceId(serviceId)
     setIsSchedulerOpen(false)
+    setIsEstimatorOpen(false)
     setActiveTab('planner')
   }
 
   function handleOpenProject(projectId: string) {
     setSelectedProjectId(projectId)
     setIsSchedulerOpen(false)
+    setIsEstimatorOpen(false)
     setActiveTab('projects')
   }
 
@@ -78,7 +82,14 @@ export function App() {
     if (serviceId) {
       setSelectedServiceId(serviceId)
     }
+    setIsEstimatorOpen(false)
     setIsSchedulerOpen(true)
+  }
+
+  function handleOpenEstimator() {
+    setIsSchedulerOpen(false)
+    setNotifOpen(false)
+    setIsEstimatorOpen(true)
   }
 
   function handleSelectNotification(item: NotificationItem) {
@@ -117,6 +128,7 @@ export function App() {
           activeTab={activeTab}
           onTabChange={(tab) => {
             setIsSchedulerOpen(false)
+            setIsEstimatorOpen(false)
             setNotifOpen(false)
             if (tab !== 'projects') {
               setSelectedProjectId(null)
@@ -131,12 +143,18 @@ export function App() {
           initialServiceId={selectedServiceId}
           onBack={() => setIsSchedulerOpen(false)}
         />
+      ) : isEstimatorOpen ? (
+        <EstimatorScreen
+          onBack={() => setIsEstimatorOpen(false)}
+          onOpenSchedule={(serviceId) => handleOpenSchedule(serviceId)}
+        />
       ) : (
         <>
           {activeTab === 'home' && (
             <HomeScreen
               unreadCount={unreadCount}
               onOpenNotifications={() => setNotifOpen(true)}
+              onOpenEstimator={handleOpenEstimator}
               onNavigate={setActiveTab}
               onSelectProject={handleOpenProject}
               onSelectServiceForPlan={handlePlanService}

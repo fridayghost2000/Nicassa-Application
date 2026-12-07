@@ -12,3 +12,9 @@
 
 ### Plans
 - **02-01**: `scheduler` Feature Module (Date & Time Slot Picker, Customer Form, Confirmation) & Entry Points in Home, Planner, and About/Contact
+
+## Phase 3: AI Cost Estimator – Construction Estimation
+**Goal**: Add a SimplyWise-inspired AI Cost Estimator accessible from the Home header beside the notification bell, supporting job-site photo upload/demo presets, scope description, itemized Materials & Labor breakdown, overhead/profit markup, AI upsell add-ons, CSV quote export, and direct site visit booking.
+
+### Plans
+- **03-01**: `estimator` Feature Module (Photo-to-Estimate Scan UI, Itemized Materials & Labor, Markup Selector, AI Upsells, Export & Site Visit CTA) & Home Header Entry Point
